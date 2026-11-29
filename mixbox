@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""mixbox \u542f\u52a8\u5165\u53e3\u3002"""
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / "launcher"))
+
+from cli import main
+
+if __name__ == "__main__":
+    sys.exit(main())
