@@ -142,9 +142,15 @@ def main(argv=None):
     )
     ap.add_argument("--list", action="store_true", help="列出算法后端与参数")
     ap.add_argument("--selftest", action="store_true", help="自检：验证每个后端可往返")
+    ap.add_argument("--doctor", action="store_true",
+                    help="环境自检（依赖、终端、后端）")
     ap.add_argument("-v", "--version", action="version",
                     version=f"{TITLE} v{VERSION}")
     args = ap.parse_args(argv)
+
+    if args.doctor:
+        import doctor
+        return 0 if doctor.report() else 1
 
     if args.list:
         return cmd_list()
@@ -155,6 +161,21 @@ def main(argv=None):
         sys.stderr.write("mixbox 需要交互式终端。\n")
         sys.stderr.write("非交互环境可用 --list 或 --selftest。\n")
         return 2
+
+    # 启动前检查依赖。缺 Pillow/numpy 时后端会 --describe 失败，
+    # 界面上会静默少显示算法，容易让人以为工具不支持。
+    # 所以在进界面之前先把这类问题拦住。
+    import doctor
+    checks = doctor.run_checks()
+    hard = [c for c in checks
+            if not c["ok"] and c["name"] in ("Python", "Pillow", "numpy", "curses")]
+    if hard:
+        sys.stderr.write("\nmixbox 缺少必需依赖，无法运行：\n\n")
+        doctor.report(checks, stream=sys.stderr)
+        sys.stderr.write("\n安装依赖：\n")
+        sys.stderr.write("  pip:    python3 -m pip install -r requirements.txt\n")
+        sys.stderr.write("  Termux: pkg install python python-pillow python-numpy\n")
+        return 1
 
     from app import run_tui
     return run_tui()

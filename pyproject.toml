@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mixbox"
+version = "0.3.0"
+description = "Multi-algorithm image mix/obfuscation launcher with a TUI"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "ddtftx1" }]
+keywords = ["image", "obfuscation", "scramble", "tui", "hilbert", "arnold", "logistic"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Environment :: Console :: Curses",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: POSIX",
+  "Operating System :: Android",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Multimedia :: Graphics",
+]
+
+# Only the two packages actually imported by the code.
+dependencies = [
+  "Pillow>=9.0.0",
+  "numpy>=1.20.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/ddtftx1/mixbox"
+Repository = "https://github.com/ddtftx1/mixbox"
+Issues = "https://github.com/ddtftx1/mixbox/issues"
+
+[project.scripts]
+mixbox = "cli:main"
+
+[tool.setuptools]
+packages = ["launcher", "engines"]
+
+[tool.setuptools.package-dir]
+launcher = "launcher"
+engines = "engines"
